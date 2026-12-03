@@ -21,10 +21,6 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
     var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
-    init {
-        loadSiswa()
-    }
-
     fun loadSiswa() {
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
