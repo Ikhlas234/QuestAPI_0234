@@ -23,7 +23,11 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : Vie
 
     suspend fun addSiswa() {
         if (validasiInput()) {
-            repositoryDataSiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+            try {
+                repositoryDataSiswa.postDataSiswa(uiStateSiswa.detailSiswa.toDataSiswa())
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
     }
 }
