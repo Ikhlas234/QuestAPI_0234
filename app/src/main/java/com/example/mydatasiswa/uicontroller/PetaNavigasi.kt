@@ -15,6 +15,7 @@ import com.example.mydatasiswa.uicontroller.route.DestinasiHome
 import com.example.mydatasiswa.uicontroller.view.DetailScreen
 import com.example.mydatasiswa.uicontroller.view.EntrySiswaScreen
 import com.example.mydatasiswa.uicontroller.view.HomeScreen
+import com.example.mydatasiswa.uicontroller.view.ItemEditScreen
 
 @Composable
 fun DataSiswaApp(
@@ -60,6 +61,15 @@ fun HostNavigasi(
                     navController.navigate("${DestinasiEdit.route}/$idSiswa")
                 },
                 navigateBack = { navController.navigateUp() }
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) { type = NavType.IntType })
+        ) {
+            ItemEditScreen(
+                navigateBack = { navController.popBackStack() },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
